@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanshi AI — Competitor & Review Intelligence</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>body{font-family:system-ui,-apple-system,sans-serif;}</style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+  <div class="bg-gradient-to-r from-[#da552f] to-[#f97316] text-white text-xs sm:text-sm px-4 py-2.5 text-center flex flex-wrap items-center justify-center gap-2">
+    <span><strong>Product Hunt Live!</strong> 30% off annual plans with <code class="bg-black/20 px-1.5 py-0.5 rounded font-mono">PHLAUNCH30</code></span>
+    <button id="btn-ph" type="button" class="px-3 py-1 rounded-full bg-white text-[#da552f] font-bold text-xs">Apply 30% Off</button>
+  </div>
+
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 h-14 flex items-center justify-between max-w-5xl mx-auto">
+    <div class="font-extrabold text-lg tracking-tight">Kanshi AI <span class="text-xs font-medium text-indigo-600 ml-1">Autonoma Studio</span></div>
+    <a href="#pricing" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">View Plans</a>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 sm:py-14 space-y-16">
+    <section class="text-center space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">Run 24/7 by 4 Autonomous AI Agents</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl mx-auto">
+        Stop checking competitors manually. Get <span class="text-indigo-600">3 winning plays</span> every Monday.
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
+        Daily monitoring of competitor pricing, promos, reviews, and Reddit threads—turned into ready-to-ship copy in Slack.
+      </p>
+
+      <div id="demo" class="mt-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 text-left shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+          <span class="font-bold text-emerald-700">Free Teaser Audit (Instant Demo)</span>
+          <div class="flex gap-1.5">
+            <button type="button" data-p="allbirds" class="preset px-2 py-1 rounded bg-white border border-slate-200 font-medium">Allbirds</button>
+            <button type="button" data-p="linear" class="preset px-2 py-1 rounded bg-white border border-slate-200 font-medium">Linear</button>
+            <button type="button" data-p="glossier" class="preset px-2 py-1 rounded bg-white border border-slate-200 font-medium">Glossier</button>
+          </div>
+        </div>
+        <form id="audit-form" class="flex flex-col sm:flex-row gap-2">
+          <input id="url-in" type="text" value="https://allbirds.com" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" placeholder="Enter competitor URL..." />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Run Free AI Audit</button>
+        </form>
+        <div id="report-box" class="mt-4 bg-white border border-slate-200 rounded-xl p-4 space-y-3 text-sm"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="space-y-6">
+      <div class="text-center space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Simple Global Pricing</h2>
+        <p class="text-xs sm:text-sm text-slate-600">Powered by Paddle (Merchant of Record) — VAT & Sales Tax handled automatically.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold">
+            <button id="b-mo" type="button" class="px-3.5 py-1.5 rounded-lg">Monthly</button>
+            <button id="b-yr" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white">Annual (2 mo free)</button>
+          </div>
+          <button id="b-promo" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-orange-50 text-[#da552f]">Apply PHLAUNCH30 (-30%)</button>
+        </div>
+      </div>
+      <div id="plans" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-8 text-center text-xs text-slate-500">
+    © 2026 Kanshi AI · Autonoma Studio · GDPR & 14-Day Refund Policy
+  </footer>
+
+  <div id="modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center font-bold text-sm">
+        <span>Paddle Checkout (Demo)</span>
+        <button id="m-close" type="button" class="text-slate-400 text-lg">&times;</button>
+      </div>
+      <div id="m-summary" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"></div>
+      <select id="m-tax" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs">
+        <option value="0.0825">United States (CA · 8.25%)</option>
+        <option value="0.20">United Kingdom (VAT · 20%)</option>
+        <option value="0.10">Japan (JCT · 10%)</option>
+      </select>
+      <div id="m-total" class="text-right font-extrabold text-base"></div>
+      <button id="m-pay" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Complete Demo Subscription</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      allbirds: { name: 'Allbirds', sig: ['Up to 60% Off Holiday Sale', 'Free shipping over $100', 'Cart upsell widget active'], plays: ['Add "Free Size-Swap Guarantee" hero banner', 'Show "$15 away from free shipping" in cart', 'Launch gift-guide email sequence'] },
+      linear: { name: 'Linear', sig: ['New Enterprise AI Triage tier', '4.7/5 G2 rating on speed', 'Agencies requesting guest roadmaps'], plays: ['Highlight 1-click shareable client timelines', 'Offer unlimited read-only guests on all plans', 'Launch free CSV-to-roadmap converter'] },
+      glossier: { name: 'Glossier', sig: ['$40 free shipping threshold', 'Free mini sample at $65+', 'High Reddit demand for fragrance-free dupes'], plays: ['Run fragrance-free comparison ad set', 'Offer free travel gift at $50 cart', 'Add sensitive-skin FAQ under Add-to-Cart'] }
+    };
+    const PLANS = [
+      { id: 'starter', name: 'Starter', mo: 39, yr: 390, desc: '5 competitors · Weekly email brief' },
+      { id: 'growth', name: 'Growth', mo: 89, yr: 890, pop: true, desc: '20 competitors · Daily Slack + Reddit + Copy' },
+      { id: 'agency', name: 'Agency', mo: 199, yr: 1990, desc: '80 competitors · White-label PDF reports' }
+    ];
+    let cycle = 'yr', promo = false, activePlan = PLANS[1];
+
+    function showReport(keyOrUrl) {
+      const k = keyOrUrl.toLowerCase();
+      const d = k.includes('linear') ? DATA.linear : k.includes('glossier') ? DATA.glossier : k.includes('allbirds') ? DATA.allbirds : {
+        name: keyOrUrl.replace(/^https?:\/\//,'').split('/')[0],
+        sig: ['Annual discount highlighted on pricing page', 'Public reviews mention onboarding friction', '27 community mentions this week'],
+        plays: ['Publish 5-minute migration landing page', 'Add transparent ROI calculator above fold', 'Answer top Reddit buyer objections']
+      };
+      document.getElementById('report-box').innerHTML = `
+        <div class="font-bold text-slate-900">Weekly Brief: ${d.name}</div>
+        <div class="flex flex-wrap gap-1.5 text-xs">${d.sig.map(s=>`<span class="px-2 py-1 rounded-md bg-indigo-50 text-indigo-700 font-medium">${s}</span>`).join('')}</div>
+        <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-slate-700">${d.plays.map(p=>`<li>${p}</li>`).join('')}</ol>`;
+    }
+
+    function getPrice(p) {
+      if (cycle === 'mo') return { show: p.mo, bill: p.mo, note: 'Billed monthly' };
+      const bill = promo ? Math.round(p.yr * 0.7) : p.yr;
+      return { show: Math.round(bill / 12), bill, note: promo ? `Billed $${bill}/yr (PHLAUNCH30 -30%)` : `Billed $${bill}/yr (2 months free)` };
+    }
+
+    function renderPlans() {
+      document.getElementById('plans').innerHTML = PLANS.map(p => {
+        const pr = getPrice(p);
+        return `<div class="rounded-2xl border p-5 flex flex-col justify-between ${p.pop ? 'bg-slate-900 text-white border-indigo-500 ring-2 ring-indigo-500' : 'bg-white border-slate-200'}">
+          <div>
+            <div class="font-bold text-base">${p.name} ${p.pop ? '<span class="text-[10px] bg-indigo-500 px-2 py-0.5 rounded-full ml-1">Popular</span>' : ''}</div>
+            <p class="text-xs opacity-75 mt-1">${p.desc}</p>
+            <div class="text-3xl font-extrabold mt-4">$${pr.show}<span class="text-xs font-normal opacity-75">/mo</span></div>
+            <div class="text-xs mt-1 ${promo && cycle==='yr' ? 'text-orange-400 font-semibold' : 'opacity-70'}">${pr.note}</div>
+          </div>
+          <button type="button" data-plan="${p.id}" class="buy-btn mt-5 w-full py-2.5 rounded-xl text-xs font-bold ${p.pop ? 'bg-indigo-500 text-white' : 'bg-slate-900 text-white'}">Start ${p.name} with Paddle</button>
+        </div>`;
+      }).join('');
+      document.getElementById('b-mo').className = 'px-3.5 py-1.5 rounded-lg ' + (cycle==='mo' ? 'bg-slate-900 text-white' : 'text-slate-600');
+      document.getElementById('b-yr').className = 'px-3.5 py-1.5 rounded-lg ' + (cycle==='yr' ? 'bg-slate-900 text-white' : 'text-slate-600');
+      document.getElementById('b-promo').textContent = promo ? 'PHLAUNCH30 Applied (-30%) ✓' : 'Apply PHLAUNCH30 (-30%)';
+    }
+
+    function updateModal() {
+      const pr = getPrice(activePlan);
+      const rate = Number(document.getElementById('m-tax').value);
+      const tax = +(pr.bill * rate).toFixed(2);
+      document.getElementById('m-summary').innerHTML = `<strong>${activePlan.name} Plan</strong><br>${pr.note}<br>Subtotal: $${pr.bill.toFixed(2)} + Tax: $${tax.toFixed(2)}`;
+      document.getElementById('m-total').textContent = `Total: $${(pr.bill + tax).toFixed(2)}`;
+    }
+
+    document.querySelectorAll('.preset').forEach(b => b.onclick = () => { document.getElementById('url-in').value = `https://${b.dataset.p}.com`; showReport(b.dataset.p); });
+    document.getElementById('audit-form').onsubmit = e => { e.preventDefault(); showReport(document.getElementById('url-in').value); };
+    document.getElementById('b-mo').onclick = () => { cycle='mo'; renderPlans(); };
+    document.getElementById('b-yr').onclick = () => { cycle='yr'; renderPlans(); };
+    document.getElementById('b-promo').onclick = () => { promo=!promo; if(promo) cycle='yr'; renderPlans(); };
+    document.getElementById('btn-ph').onclick = () => { cycle='yr'; promo=true; renderPlans(); document.getElementById('pricing').scrollIntoView({behavior:'smooth'}); };
+    document.getElementById('plans').onclick = e => { const b = e.target.closest('.buy-btn'); if(!b) return; activePlan = PLANS.find(p=>p.id===b.dataset.plan); updateModal(); document.getElementById('modal').classList.replace('hidden','flex'); };
+    document.getElementById('m-tax').onchange = updateModal;
+    document.getElementById('m-close').onclick = () => document.getElementById('modal').classList.replace('flex','hidden');
+    document.getElementById('m-pay').onclick = () => { document.getElementById('modal').classList.replace('flex','hidden'); document.getElementById('report-box').insertAdjacentHTML('afterbegin','<div class="p-2 rounded bg-emerald-50 text-emerald-700 text-xs font-bold">Demo subscription activated!</div>'); };
+
+    showReport('allbirds'); renderPlans();
+  </script>
+</body>
+</html>
