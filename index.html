@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanshi AI — Automated Competitor Intelligence</title>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#f8fafc;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:800;font-size:18px;color:#0f172a;text-decoration:none}
+.logo span{font-size:12px;font-weight:600;color:#6366f1;margin-left:6px}
+.btn{display:inline-block;background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer}
+.btn-p{background:#6366f1;width:100%;padding:13px;font-size:15px}
+.btn-d{background:#0f172a;width:100%;padding:13px;font-size:15px}
+.hero{text-align:center;padding:56px 0 40px}
+.badge{display:inline-block;background:#eef2ff;color:#4f46e5;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;margin-bottom:16px}
+h1{font-size:34px;line-height:1.2;font-weight:800;margin-bottom:14px}
+.sub{color:#475569;font-size:16px;max-width:600px;margin:0 auto 28px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+.audit{max-width:520px;margin:0 auto;text-align:left}
+.audit input{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;margin-bottom:10px}
+.msg{margin-top:10px;font-size:14px;font-weight:600;color:#059669;display:none}
+.sec{padding:48px 0}
+h2{text-align:center;font-size:26px;font-weight:800;margin-bottom:10px}
+.toggle{display:flex;justify-content:center;gap:8px;margin:18px 0 28px}
+.toggle button{padding:8px 16px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.toggle button.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{display:flex;flex-direction:column;justify-content:space-between}
+.plan.pop{background:#0f172a;color:#fff;border-color:#6366f1;box-shadow:0 12px 30px rgba(99,102,241,.2)}
+.tag{background:#6366f1;color:#fff;font-size:11px;padding:3px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.price{font-size:36px;font-weight:800;margin:14px 0 4px}
+.price span{font-size:14px;font-weight:500;opacity:.75}
+.note{font-size:13px;opacity:.75;margin-bottom:18px}
+.feat{list-style:none;font-size:14px;margin-bottom:22px}
+.feat li{margin-bottom:6px;opacity:.9}
+footer{border-top:1px solid #e2e8f0;padding:28px 0;text-align:center;font-size:13px;color:#64748b;background:#fff;margin-top:40px}
+footer a{color:#475569;margin:0 8px}
+#paidBanner{display:none;background:#ecfdf5;border:1px solid #10b981;color:#065f46;padding:14px;border-radius:12px;margin:16px auto 0;max-width:600px;font-weight:600;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">Kanshi AI <span>Autonoma Studio</span></a>
+  <a class="btn" href="#pricing">View Plans</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="badge">AI Competitor Intelligence for E-commerce &amp; SaaS</div>
+  <h1>Track competitor pricing &amp; reviews.<br>Get 3 weekly plays.</h1>
+  <p class="sub">Kanshi AI monitors competitor pages, promos, and 1-star reviews automatically—then emails you 3 concrete actions every Monday.</p>
+  <div class="card audit">
+    <form id="auditForm">
+      <input type="url" id="compUrl" required placeholder="Competitor URL (e.g. https://allbirds.com)">
+      <input type="email" id="auditEmail" required placeholder="Your work email">
+      <button class="btn btn-p" type="submit">Get Free AI Competitor Audit</button>
+      <div id="auditMsg" class="msg">Thanks! Your free AI brief is queued and will be sent to your inbox shortly.</div>
+    </form>
+  </div>
+  <div id="paidBanner">Payment received! Welcome to Kanshi AI — we will email your onboarding setup within 24 hours.</div>
+</div></section>
+
+<section class="sec" id="pricing"><div class="wrap">
+  <h2>Simple, transparent pricing</h2>
+  <p class="sub" style="margin-bottom:8px">14-day money-back guarantee. Cancel anytime.</p>
+  <div class="toggle">
+    <button id="bMon" onclick="setBill('monthly')">Monthly</button>
+    <button id="bAnn" class="on" onclick="setBill('annual')">Annual (2 months free)</button>
+  </div>
+  <div class="grid">
+    <div class="card plan">
+      <div>
+        <h3>Starter</h3>
+        <div class="price" id="pS">$33<span>/mo</span></div>
+        <div class="note" id="nS">Billed $390/yr (2 months free)</div>
+        <ul class="feat"><li>✓ 5 competitors monitored</li><li>✓ Weekly AI email brief</li><li>✓ Pricing &amp; promo alerts</li></ul>
+      </div>
+      <button class="btn btn-d" onclick="buy('starter')">Start Starter with Paddle</button>
+    </div>
+    <div class="card plan pop">
+      <div>
+        <h3>Growth <span class="tag">Popular</span></h3>
+        <div class="price" id="pG">$74<span>/mo</span></div>
+        <div class="note" id="nG">Billed $890/yr (2 months free)</div>
+        <ul class="feat"><li>✓ 20 competitors monitored</li><li>✓ Daily alerts + Reddit &amp; reviews</li><li>✓ 3 weekly copy &amp; offer plays</li></ul>
+      </div>
+      <button class="btn btn-p" onclick="buy('growth')">Start Growth with Paddle</button>
+    </div>
+    <div class="card plan">
+      <div>
+        <h3>Agency</h3>
+        <div class="price" id="pA">$166<span>/mo</span></div>
+        <div class="note" id="nA">Billed $1,990/yr (2 months free)</div>
+        <ul class="feat"><li>✓ 80 competitors monitored</li><li>✓ Multi-brand workspaces</li><li>✓ White-label PDF reports</li></ul>
+      </div>
+      <button class="btn btn-d" onclick="buy('agency')">Start Agency with Paddle</button>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  &copy; 2026 Kanshi AI &middot; Autonoma Studio
+  <a href="./legal.html#terms">Terms of Service</a>
+  <a href="./legal.html#privacy">Privacy Policy</a>
+  <a href="./legal.html#refund">Refund Policy</a>
+</div></footer>
+
+<script>
+const PRICES={
+  starter:{monthly:'pri_01m9gnt2pz14raf4y7fnac5hsv',annual:'pri_01m9gnwwe4sdy4dt6zegaxhgd1'},
+  growth:{monthly:'pri_01m9gnxqxn1s9kksbh9gmbj1qf',annual:'pri_01m9gnynmbm02jkfrm287e835d'},
+  agency:{monthly:'pri_01m9gnzc6z4drnvj4vhhr647sb',annual:'pri_01m9gp093qqd97fyc5ggmgwwpp'}
+};
+let bill='annual';
+if(window['Paddle']){
+  window['Paddle']['Initialize']({
+    token:'live_0c60bbb96dce2ee526d04c5871f',
+    eventCallback:function(e){if(e&&e['name']==='checkout.completed'){document['getElementById']('paidBanner')['style']['display']='block';window['scrollTo']({top:0,behavior:'smooth'});}}
+  });
+}
+function setBill(m){
+  bill=m;
+  bMon['classList']['toggle']('on',m==='monthly');bAnn['classList']['toggle']('on',m==='annual');
+  pS['innerHTML']=(m==='annual'?'$33':'$39')+'<span>/mo</span>';
+  nS['textContent']=m==='annual'?'Billed $390/yr (2 months free)':'Billed monthly';
+  pG['innerHTML']=(m==='annual'?'$74':'$89')+'<span>/mo</span>';
+  nG['textContent']=m==='annual'?'Billed $890/yr (2 months free)':'Billed monthly';
+  pA['innerHTML']=(m==='annual'?'$166':'$199')+'<span>/mo</span>';
+  nA['textContent']=m==='annual'?'Billed $1,990/yr (2 months free)':'Billed monthly';
+}
+function buy(plan){
+  window['Paddle']['Checkout']['open']({items:[{priceId:PRICES[plan][bill],quantity:1}],settings:{displayMode:'overlay',theme:'light',locale:'en'}});
+}
+auditForm['onsubmit']=async function(e){
+  e['preventDefault']();
+  await fetch('https://formspree.io/f/myejkqvo',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({type:'free_audit',competitor_url:compUrl['value'],email:auditEmail['value']})});
+  auditMsg['style']['display']='block';auditForm['reset']();
+};
+</script>
+</body>
+</html>
