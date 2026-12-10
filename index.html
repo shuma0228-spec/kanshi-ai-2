@@ -30,17 +30,19 @@
 
       <div id="demo" class="mt-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 text-left shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
-          <span class="font-bold text-emerald-700">Free Teaser Audit (Instant Demo)</span>
+          <span class="font-bold text-emerald-700">Free AI Competitor Audit (No Card Needed)</span>
           <div class="flex gap-1.5">
             <button type="button" data-p="allbirds" class="preset px-2 py-1 rounded bg-white border border-slate-200 font-medium">Allbirds</button>
             <button type="button" data-p="linear" class="preset px-2 py-1 rounded bg-white border border-slate-200 font-medium">Linear</button>
             <button type="button" data-p="glossier" class="preset px-2 py-1 rounded bg-white border border-slate-200 font-medium">Glossier</button>
           </div>
         </div>
-        <form id="audit-form" class="flex flex-col sm:flex-row gap-2">
-          <input id="url-in" type="text" value="https://allbirds.com" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" placeholder="Enter competitor URL..." />
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Run Free AI Audit</button>
+        <form id="audit-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input id="url-in" type="text" required value="https://allbirds.com" class="sm:col-span-5 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" placeholder="Competitor URL (e.g. allbirds.com)" />
+          <input id="email-in" type="email" required class="sm:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" placeholder="Work email for full brief" />
+          <button id="submit-btn" type="submit" class="sm:col-span-3 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Run Free AI Audit</button>
         </form>
+        <div id="status-msg" class="hidden mt-3 p-2.5 rounded-xl text-xs font-semibold"></div>
         <div id="report-box" class="mt-4 bg-white border border-slate-200 rounded-xl p-4 space-y-3 text-sm"></div>
       </div>
     </section>
@@ -66,9 +68,9 @@
   </footer>
 
   <div id="modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 p-4">
-    <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-xl">
+    <form id="plan-form" class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-3.5 shadow-xl">
       <div class="flex justify-between items-center font-bold text-sm">
-        <span>Paddle Checkout (Demo)</span>
+        <span>Start with Kanshi AI</span>
         <button id="m-close" type="button" class="text-slate-400 text-lg">&times;</button>
       </div>
       <div id="m-summary" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"></div>
@@ -77,12 +79,14 @@
         <option value="0.20">United Kingdom (VAT · 20%)</option>
         <option value="0.10">Japan (JCT · 10%)</option>
       </select>
+      <input id="m-email" type="email" required placeholder="Work email for Paddle invoice" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
       <div id="m-total" class="text-right font-extrabold text-base"></div>
-      <button id="m-pay" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Complete Demo Subscription</button>
-    </div>
+      <button id="m-pay" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Request Instant Onboarding</button>
+    </form>
   </div>
 
   <script>
+    const FORMSPREE_URL = 'https://formspree.io/f/myejkqvo';
     const DATA = {
       allbirds: { name: 'Allbirds', sig: ['Up to 60% Off Holiday Sale', 'Free shipping over $100', 'Cart upsell widget active'], plays: ['Add "Free Size-Swap Guarantee" hero banner', 'Show "$15 away from free shipping" in cart', 'Launch gift-guide email sequence'] },
       linear: { name: 'Linear', sig: ['New Enterprise AI Triage tier', '4.7/5 G2 rating on speed', 'Agencies requesting guest roadmaps'], plays: ['Highlight 1-click shareable client timelines', 'Offer unlimited read-only guests on all plans', 'Launch free CSV-to-roadmap converter'] },
@@ -95,15 +99,30 @@
     ];
     let cycle = 'yr', promo = false, activePlan = PLANS[1];
 
+    async function sendLead(payload) {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      return res.ok;
+    }
+
+    function showStatus(text, ok = true) {
+      const el = document.getElementById('status-msg');
+      el.className = 'mt-3 p-2.5 rounded-xl text-xs font-semibold ' + (ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200');
+      el.textContent = text;
+    }
+
     function showReport(keyOrUrl) {
       const k = keyOrUrl.toLowerCase();
       const d = k.includes('linear') ? DATA.linear : k.includes('glossier') ? DATA.glossier : k.includes('allbirds') ? DATA.allbirds : {
         name: keyOrUrl.replace(/^https?:\/\//,'').split('/')[0],
-        sig: ['Annual discount highlighted on pricing page', 'Public reviews mention onboarding friction', '27 community mentions this week'],
-        plays: ['Publish 5-minute migration landing page', 'Add transparent ROI calculator above fold', 'Answer top Reddit buyer objections']
+        sig: ['Pricing & promo shifts detected', 'Public review themes extracted', 'Community mentions scanned'],
+        plays: ['Publish 5-minute competitor comparison page', 'Add transparent ROI calculator above fold', 'Address top buyer objections in cart']
       };
       document.getElementById('report-box').innerHTML = `
-        <div class="font-bold text-slate-900">Weekly Brief: ${d.name}</div>
+        <div class="font-bold text-slate-900">Instant Preview: ${d.name}</div>
         <div class="flex flex-wrap gap-1.5 text-xs">${d.sig.map(s=>`<span class="px-2 py-1 rounded-md bg-indigo-50 text-indigo-700 font-medium">${s}</span>`).join('')}</div>
         <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-slate-700">${d.plays.map(p=>`<li>${p}</li>`).join('')}</ol>`;
     }
@@ -141,7 +160,40 @@
     }
 
     document.querySelectorAll('.preset').forEach(b => b.onclick = () => { document.getElementById('url-in').value = `https://${b.dataset.p}.com`; showReport(b.dataset.p); });
-    document.getElementById('audit-form').onsubmit = e => { e.preventDefault(); showReport(document.getElementById('url-in').value); };
+
+    document.getElementById('audit-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const url = document.getElementById('url-in').value.trim();
+      const email = document.getElementById('email-in').value.trim();
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      showReport(url);
+      try {
+        const ok = await sendLead({ type: 'free_audit', competitor_url: url, email });
+        showStatus(ok ? `✓ Request received! Full AI brief for ${url} will be sent to ${email}.` : 'Could not send right now. Please try again.', ok);
+      } catch {
+        showStatus('Network error. Please try again.', false);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Run Free AI Audit';
+      }
+    };
+
+    document.getElementById('plan-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('m-email').value.trim();
+      const pr = getPrice(activePlan);
+      document.getElementById('m-pay').textContent = 'Sending...';
+      try {
+        await sendLead({ type: 'plan_signup', plan: activePlan.name, billing: pr.note, email });
+        document.getElementById('modal').classList.replace('flex','hidden');
+        showStatus(`✓ ${activePlan.name} onboarding request sent! We'll email your Paddle link to ${email}.`, true);
+      } catch {
+        showStatus('Could not send request. Please try again.', false);
+      } finally {
+        document.getElementById('m-pay').textContent = 'Request Instant Onboarding';
+      }
+    };
+
     document.getElementById('b-mo').onclick = () => { cycle='mo'; renderPlans(); };
     document.getElementById('b-yr').onclick = () => { cycle='yr'; renderPlans(); };
     document.getElementById('b-promo').onclick = () => { promo=!promo; if(promo) cycle='yr'; renderPlans(); };
@@ -149,7 +201,6 @@
     document.getElementById('plans').onclick = e => { const b = e.target.closest('.buy-btn'); if(!b) return; activePlan = PLANS.find(p=>p.id===b.dataset.plan); updateModal(); document.getElementById('modal').classList.replace('hidden','flex'); };
     document.getElementById('m-tax').onchange = updateModal;
     document.getElementById('m-close').onclick = () => document.getElementById('modal').classList.replace('flex','hidden');
-    document.getElementById('m-pay').onclick = () => { document.getElementById('modal').classList.replace('flex','hidden'); document.getElementById('report-box').insertAdjacentHTML('afterbegin','<div class="p-2 rounded bg-emerald-50 text-emerald-700 text-xs font-bold">Demo subscription activated!</div>'); };
 
     showReport('allbirds'); renderPlans();
   </script>
