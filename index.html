@@ -1,253 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanshi AI — Competitor Pricing &amp; Review Intelligence</title>
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
-      background: var(--card);
-    }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-    .brand { font-weight: 800; font-size: 1.15rem; }
-    .brand span { font-weight: 500; font-size: 0.8rem; color: var(--accent); margin-left: 6px; }
-    .nav-btn {
-      background: var(--text);
-      color: #fff;
-      text-decoration: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .hero { text-align: center; padding: 64px 0 44px; }
-    .pill {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .sub { color: var(--muted); font-size: 1.08rem; max-width: 620px; margin: 0 auto 28px; }
-    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      font-size: 0.96rem;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-dark { background: var(--text); color: #fff; width: 100%; }
-    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-
-    section { padding: 44px 0; }
-    .sec-title { text-align: center; font-size: 1.75rem; margin-bottom: 10px; }
-    .sec-sub { text-align: center; color: var(--muted); margin-bottom: 28px; }
-
-    .toggle-wrap { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; }
-    .toggle-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--muted);
-    }
-    .toggle-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card.featured { border: 2px solid var(--accent); }
-    .plan-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
-    .price { font-size: 2.2rem; font-weight: 800; line-height: 1.1; }
-    .price span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
-    .billing-note { font-size: 0.85rem; color: var(--muted); margin: 6px 0 18px; min-height: 20px; }
-    .features { list-style: none; margin-bottom: 22px; }
-    .features li { font-size: 0.94rem; color: var(--muted); margin-bottom: 8px; }
-
-    .audit-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 24px;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-    .field { margin-bottom: 14px; text-align: left; }
-    .field label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
-    .field input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-    }
-    .status { margin-top: 12px; font-size: 0.92rem; font-weight: 600; color: var(--accent); min-height: 22px; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 44px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    footer a { color: var(--muted); margin: 0 10px; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanshi AI — Competitor Pricing &amp; Review Intelligence</title>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid #e2e8f0;padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:1.1rem}.brand span{color:#4f46e5;font-size:.8rem;font-weight:600;margin-left:6px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-size:.95rem}
+.btn-p{background:#4f46e5;color:#fff}.btn-d{background:#0f172a;color:#fff}.btn-o{background:#fff;color:#0f172a;border:1px solid #e2e8f0}
+.hero{text-align:center;padding:56px 0 40px}
+.pill{display:inline-block;background:#eef2ff;color:#4f46e5;font-weight:600;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin-bottom:14px}
+.sub{color:#475569;max-width:600px;margin:0 auto 24px}
+section{padding:40px 0}.st{text-align:center;font-size:1.7rem;margin-bottom:8px}.ss{text-align:center;color:#475569;margin-bottom:24px}
+.tw{display:flex;justify-content:center;gap:8px;margin-bottom:24px}
+.tb{padding:8px 16px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;font-weight:600;cursor:pointer;color:#475569}
+.tb.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.card.hi{border:2px solid #4f46e5}
+.pr{font-size:2.1rem;font-weight:800}.pr span{font-size:.9rem;font-weight:500;color:#475569}
+.nt{font-size:.84rem;color:#475569;margin:4px 0 16px}.ft{list-style:none;margin-bottom:20px;color:#475569;font-size:.92rem}.ft li{margin-bottom:6px}
+.box{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 22px;max-width:580px;margin:0 auto}
+.fd{margin-bottom:14px}.fd label{display:block;font-size:.88rem;font-weight:600;margin-bottom:5px}
+.fd input{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;font-size:.95rem}
+.msg{margin-top:12px;font-size:.92rem;font-weight:600;color:#4f46e5;min-height:22px}
+footer{border-top:1px solid #e2e8f0;padding:26px 0 40px;text-align:center;color:#475569;font-size:.86rem}
+footer a{color:#475569;margin:0 10px;text-decoration:none}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="brand">Kanshi AI <span>Autonoma Studio</span></div>
-      <a class="nav-btn" href="#pricing">View Plans</a>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <div class="pill">AI Competitor Intelligence for E-commerce &amp; SaaS</div>
-      <h1>Track competitor pricing &amp; reviews.<br />Get 3 weekly plays.</h1>
-      <p class="sub">
-        Kanshi AI monitors competitor pages, promos, and 1-star reviews automatically—then emails you 3 concrete actions every Monday.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#audit">Get a Free AI Audit</a>
-        <a class="btn btn-outline" href="#pricing">See Pricing</a>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <h2 class="sec-title">Simple, predictable pricing</h2>
-      <p class="sec-sub">Start with a weekly brief. Cancel anytime.</p>
-      <div class="toggle-wrap">
-        <button type="button" class="toggle-btn" id="btnMonthly">Monthly</button>
-        <button type="button" class="toggle-btn active" id="btnAnnual">Annual (2 months free)</button>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <div class="plan-name">Starter</div>
-            <div class="price" id="priceStarter">$33<span>/mo</span></div>
-            <div class="billing-note" id="noteStarter">Billed $390/yr (2 months free)</div>
-            <ul class="features">
-              <li>&#10003; 5 competitors monitored</li>
-              <li>&#10003; Weekly AI email brief</li>
-              <li>&#10003; Pricing &amp; promo alerts</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-dark checkout-btn" data-plan="starter">Start Starter with Paddle</button>
-        </div>
-
-        <div class="card featured">
-          <div>
-            <div class="plan-name">Growth</div>
-            <div class="price" id="priceGrowth">$74<span>/mo</span></div>
-            <div class="billing-note" id="noteGrowth">Billed $890/yr (2 months free)</div>
-            <ul class="features">
-              <li>&#10003; 15 competitors monitored</li>
-              <li>&#10003; Weekly AI brief + 1-star review mining</li>
-              <li>&#10003; Ad copy &amp; offer counter-plays</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-primary checkout-btn" style="width:100%" data-plan="growth">Start Growth with Paddle</button>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="plan-name">Agency</div>
-            <div class="price" id="priceAgency">$166<span>/mo</span></div>
-            <div class="billing-note" id="noteAgency">Billed $1,990/yr (2 months free)</div>
-            <ul class="features">
-              <li>&#10003; 50 competitors across clients</li>
-              <li>&#10003; White-label Monday briefs</li>
-              <li>&#10003; Priority support</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-dark checkout-btn" data-plan="agency">Start Agency with Paddle</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="audit">
-      <div class="audit-box">
-        <h2 class="sec-title" style="margin-bottom:8px;">Try a Free AI Competitor Audit</h2>
-        <p class="sec-sub" style="margin-bottom:22px;">Enter a competitor URL and your email. Our AI will email you 3 actionable plays in ~30 seconds.</p>
-        <form id="auditForm" action="https://formspree.io/f/myejkqvo" method="POST">
-          <input type="hidden" name="type" value="free_audit" />
-          <div class="field">
-            <label for="competitor_url">Competitor (or your) website URL</label>
-            <input id="competitor_url" name="competitor_url" type="url" placeholder="https://example.com" required />
-          </div>
-          <div class="field">
-            <label for="email">Work email (where we send your brief)</label>
-            <input id="email" name="email" type="email" placeholder="you@company.com" required />
-          </div>
-          <button type="submit" id="auditSubmit" class="btn btn-primary" style="width:100%">Send Me 3 Free Plays</button>
-          <div class="status" id="auditStatus"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div style="margin-bottom:10px;">&copy; 2026 Autonoma Studio &middot; Kanshi AI</div>
-      <div>
-        <a href="legal.html#terms">Terms of Service</a>
-        <a href="legal.html#privacy">Privacy Policy</a>
-        <a href="legal.html#refund">Refund Policy</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyAIwcYi3gPQUkaw7GTtOSqqtwhFz4gnHAeF2my6ExWZdJBeITMl6kwm8bo6kAv5YvJ/exec';
-    const PADDLE_TOKEN = 'live_0c60bbb96dce2ee526d04c5871f';
-
-    const PLANS = {
-      starter: {
-        monthly: { priceId: 'pri_01m9gnt2pz14raf4y7fnac5hsv', display: '$39', note: 'Billed monthly' },
-        annual:  { priceId: 'pri_01m9gnwwe4sdy4dt6zegaxhgd1', display: '$33', note: 'Billed $390/yr (2 months free)' }
-      },
-      growth: {
-        monthly: { priceId: 'pri_01m9gnxqxn1s9kksbh9gmbj1qf', display: '$89',
+<header><div class="wrap"><div class="brand">Kanshi AI <span>Autonoma Studio</span></div><a class="btn btn-d" style="padding:8px 14px;font-size:.88rem" href="#pricing">View Plans</a></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="pill">AI Competitor Intelligence for E-commerce &amp; SaaS</div>
+  <h1>Track competitor pricing &amp; reviews.<br>Get 3 weekly plays.</h1>
+  <p class="sub">Kanshi AI monitors competitor pages, promos, and 1-star reviews automatically—then emails you 3 concrete actions every Monday.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-p" href="#audit">Get a Free AI Audit</a>
+    <a class="btn btn-o" href="#pricing">See Pricing</a>
+  </div>
+</section>
+<section id="pricing">
+  <h2 class="st">Simple, predictable pricing</h2>
+  <p class="ss">Start with a weekly brief. Cancel anytime.</p>
+  <div class="tw"><button type="button" class="tb" id="bM">Monthly</button><button type="button" class="tb on" id="bA">Annual (2 months free)</button></div>
+  <div class="grid">
+    <div class="card"><div><b>Starter</b><div class="pr" id="pS">$33<span>/mo</span></div><div class="nt" id="nS">Billed $390/yr (2 months free)</div><ul class="ft"><li>&#10003; 5 competitors monitored</li><li>&#10003; Weekly AI email brief</li><li>&#10003; Pricing &amp; promo alerts</li></ul></div><button type="button" class="btn btn-d ck" style="width:100%" data-p="s">Start Starter with Paddle</button></div>
+    <div class="card hi"><div><b>Growth</b><div class="pr" id="pG">$74<span>/mo</span></div><div class="nt" id="nG">Billed $890/yr (2 months free)</div><ul class="ft"><li>&#10003; 15 competitors monitored</li><li>&#10003; Weekly AI brief + 1-star reviews</li><li>&#10003; Ad copy &amp; offer counter-plays</li></ul></div><button type="button" class="btn btn-p ck" style="width:100%" data-p="g">Start Growth with Paddle</button></div>
+    <div class="card"><div><b>Agency</b><div class="pr" id="pA">$166<span>/mo</span></div><div class="nt" id="nA">Billed $1,990/yr (2 months free)</div><ul class="ft"><li>&#10003; 50 competitors across clients</li><li>&#10003; White-label Monday briefs</li><li>&#10003; Priority support</li></ul></div><button type="button" class="btn btn-d ck" style="width:100%" data-p="a">Start Agency with Paddle</button></div>
+  </div>
+</section>
+<section id="audit">
+  <div class="box">
+    <h2 class="st">Try a Free AI Competitor Audit</h2>
+    <p class="ss">Enter a competitor URL and your email. Our AI emails you 3 plays in ~30 seconds.</p>
+    <form id="af" action="https://formspree.io/f/myejkqvo" method="POST">
+      <input type="hidden" name="type" value="free_audit">
+      <div class="fd"><label for="cu">Competitor (or your) website URL</label><input id="cu" name="competitor_url" type="url" placeholder="https://example.com" required></div>
+      <div class="fd"><label for="em">Work email</label><input id="em" name="email" type="email" placeholder="you@company.com" required></div>
+      <button type="submit" id="ab" class="btn btn-p" style="width:100%">Send Me 3 Free Plays</button>
+      <div class="msg" id="am"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div style="margin-bottom:8px">&copy; 2026 Autonoma Studio &middot; Kanshi AI</div><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#refund">Refunds</a></div></footer>
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbyAIwcYi3gPQUkaw7GTtOSqqtwhFz4gnHAeF2my6ExWZdJBeITMl6kwm8bo6kAv5YvJ/exec';
+const PLANS = {
+  s:{m:{id:'pri_01m9gnt2pz14raf4y7fnac5hsv',d:'$39',n:'Billed monthly'},a:{id:'pri_01m9gnwwe4sdy4dt6zegaxhgd1',d:'$33',n:'Billed $390/yr (2 months free)'}},
+  g:{m:{id:'pri_01m9gnxqxn1s9kksbh9gmbj1qf',d:'$89',n:'Billed monthly'},a:{id:'pri_01m9gnynmbm02jkfrm287e835d',d:'$74',n:'Billed $890/yr (2 months free)'}},
+  a:{m:{id:'pri_01m9gnzc6z4drnvj4vhhr647sb',d:'$199',n:'Billed monthly'},a:{id:'pri_01m9gp093qqd97fyc5ggmgwwpp',d:'$166',n:'Billed $1,990/yr (2 months free)'}}
+};
+let bill = 'a';
+if (window['Paddle']) window['Paddle']['Initialize']({ token: 'live_0c60bbb96dce2ee526d04c5871f' });
+function upd(){
+  document.getElementById('bM').classList.toggle('on', bill==='m');
+  document.getElementById('bA').classList.toggle('on', bill==='a');
+  [['s','S'],['g','G'],['a','A']].forEach(function(x){
+    document.getElementById('p'+x[1]).innerHTML = PLANS[x[0]][bill]['d'] + '<span>/mo</span>';
+    document.getElementById('n'+x[1]).textContent = PLANS[x[0]][bill]['n'];
+  });
+}
+document.getElementById('bM').addEventListener('click', function(){ bill='m'; upd(); });
+document.getElementById('bA').addEventListener('click', function(){ bill='a'; upd(); });
+document.querySelectorAll('.ck').forEach(function(b){
+  b.addEventListener('click', function(){
+    var p = b.getAttribute('data-p');
+    if (window['Paddle'] && window['Paddle']['Checkout']) {
+      window['Paddle']['Checkout']['open']({ items: [{ priceId: PLANS[p][bill]['id'], quantity: 1 }] });
+    }
+  });
+});
+document.getElementById('af').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var f = e.currentTarget, btn = document.getElementById('ab'), msg = document.getElementById('am');
+  var em = document.getElementById('em').value.trim(), cu = document.getElementById('cu').value.trim();
+  btn.disabled = true; msg.textContent = 'Generating your AI brief... check your inbox in ~30 seconds!';
+  try {
+    fetch(GAS_URL, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({email:em,website:cu,competitors:cu}) }).catch(function(){});
+    var r = await fetch(f.action, { method:'POST', body:new FormData(f), headers:{'Accept':'application/json'} });
+    msg.textContent = r.ok ? 'Sent! Your AI brief is on its way to ' + em + '.' : 'Request received! Check ' + em + ' shortly.';
+    if (r.ok) f.reset();
+  } catch (err) { msg.textContent = 'Request sent! Check your inbox shortly.'; }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
