@@ -140,5 +140,31 @@ auditForm['onsubmit']=async function(e){
   auditMsg['style']['display']='block';auditForm['reset']();
 };
 </script>
+  <script>
+(function () {
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbyAIwcYi3gPQUkaw7GTtOSqqtwhFz4gnHAeF2my6ExWZdJBeITMl6kwm8bo6kAv5YvJ/exec';
+  const form = document.querySelector('form');
+  if (!form) return;
+  form.addEventListener('submit', function () {
+    const fd = new FormData(form);
+    const emailEl = form.querySelector('input[type="email"]');
+    const siteEl = form.querySelector('input[type="url"], input[type="text"]');
+    const compEl = form.querySelector('textarea');
+    const payload = {
+      email: (fd.get('email') || (emailEl ? emailEl.value : '') || '').toString().trim(),
+      website: (fd.get('website') || fd.get('url') || (siteEl ? siteEl.value : '') || '').toString().trim(),
+      competitors: (fd.get('competitors') || fd.get('message') || (compEl ? compEl.value : '') || '').toString().trim()
+    };
+    if (!payload.email || !payload.website) return;
+    fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(function () {});
+  });
+})();
+</script>
 </body>
 </html>
